@@ -1,0 +1,12 @@
+{
+    "manifest_version": 3,
+    "name": "Saat ve Hava Durumu",
+    "version": "1.2.0",
+    "description": "Yeni sekmede saat ve anlık hava durumu (Adana/Tokat).",
+    "chrome_url_overrides": {
+        "newtab": "index.html"
+    },
+    "host_permissions": [
+        "https://api.open-meteo.com/*"
+    ]
+}
