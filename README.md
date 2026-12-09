@@ -39,6 +39,8 @@ Eklenti varsayılan olarak Adana hava durumunu gösterir. Kod içinden Tokat vey
 6. Projenin bulunduğu klasörü seç.
 7. Yeni bir sekme aç.
 
+Eklenti etkinleştirildiğinde Chrome'un standart yeni sekme sayfasının yerine saat ve hava durumu ekranı görüntülenir.
+
 ## Şehir Ayarı
 
 Varsayılan şehir `script.js` dosyasındaki `TARGET_CITY` değişkeninden belirlenir:
@@ -125,6 +127,11 @@ Veriler Open-Meteo API üzerinden alınır ve `current` sorgusunda şu alanlar k
     ├── .gitattributes
     └── README.md
 
+- `index.html`: Yeni sekme sayfasının HTML yapısını içerir.
+- `script.js`: Saat ve tarih güncellemesini, API isteğini, önbelleği, sıcaklık renklerini ve hava durumu simgelerini yönetir.
+- `manifest.json`: Chrome eklentisinin adını, sürümünü, izinlerini ve yeni sekme yönlendirmesini tanımlar.
+- `.gitattributes`: Metin dosyalarının satır sonlarının Git tarafından düzenlenmesini sağlar.
+
 ## İzinler
 
 Eklenti yalnızca Open-Meteo alan adına erişim izni ister:
@@ -143,11 +150,19 @@ Başka bir internet sitesine erişim izni istemez.
 - Seçilen şehrin sabit koordinatlarını kullanır.
 - Hava durumu önbelleğini yalnızca kullanıcının tarayıcısında saklar.
 
+## Geliştirme
+
+Projede derleme işlemi veya paket yöneticisi bulunmaz. Değişiklikleri görmek için `chrome://extensions/` sayfasında eklentiyi yenile ve yeni sekme sayfasını yeniden aç.
+
 ## Bilinen Sınırlamalar
 
 - Şehir seçimi arayüzden yapılamaz, `script.js` içinden değiştirilir.
 - Canlı hava durumu internet bağlantısına bağlıdır.
 - Tasarım masaüstü yeni sekme ekranı için hazırlanmıştır.
+
+## Katkıda Bulunma
+
+Katkı yapmak için repoyu fork et, değişikliklerini bir geliştirme dalında yap ve açıklayıcı bir pull request aç.
 
 ## Sürüm Geçmişi
 
