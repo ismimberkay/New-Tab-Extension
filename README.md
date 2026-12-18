@@ -1,15 +1,17 @@
-# New Tab Extension (Clock & Weather)
+# ClearTab
 
 [![Manifest V3](https://img.shields.io/badge/Chrome-Manifest%20V3-4285F4)](#installation)
-[![Version](https://img.shields.io/badge/Version-v1.3.0-2ea44f)](#changelog)
+[![Version](https://img.shields.io/badge/Version-v1.4.0-2ea44f)](#changelog)
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero%20(Vanilla%20JS)-informational)](#tech-stack)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-**A minimalist Chrome New Tab extension (Manifest V3) displaying a live clock, localized date, and current weather—built with zero external libraries.**
+**A minimalist Chrome New Tab extension (Manifest V3) displaying a live clock, localized date, and current weather — built with zero external libraries.**
 
-Skip bloated dashboard extensions. **New Tab Extension** opens instantaneously with responsive `clamp()` typography, day/night animated SVG weather icons, temperature-based accent colors, and resilient offline caching powered by **Open-Meteo**.
+**Live Web Preview:** [https://ismimberkay.github.io/cleartab/](https://ismimberkay.github.io/cleartab/) — open the new tab page directly in any browser, or install it as a Chrome extension.
 
-> **Quick Install:** Clone or [download the repository ZIP](https://github.com/ismimberkay/New-Tab-Extension/archive/refs/heads/main.zip), extract it, and load it via `chrome://extensions` → **Developer mode** → **Load unpacked**.
+Skip bloated dashboard extensions. **ClearTab** opens instantaneously with responsive `clamp()` typography, day/night animated SVG weather icons, temperature-based accent colors, and resilient offline caching powered by **Open-Meteo**.
+
+> **Quick Install:** Clone or [download the repository ZIP](https://github.com/ismimberkay/cleartab/archive/refs/heads/main.zip), extract it, and load it via `chrome://extensions` → **Developer mode** → **Load unpacked**.
 
 ---
 
@@ -21,21 +23,27 @@ Skip bloated dashboard extensions. **New Tab Extension** opens instantaneously w
 
 ---
 
-## Why This Extension?
+## Why ClearTab?
 
 * **Instant & distraction-free:** Vanilla HTML, CSS, and JavaScript with zero frameworks, zero trackers, and `prefers-reduced-motion` support.
 * **Smart offline resilience:** Caches Open-Meteo responses in `localStorage` for 15 minutes, falls back gracefully with an offline indicator up to 24 hours, and auto-expires stale entries.
-* **Privacy-first:** Requires no geolocation permission, no account, and no API key—only host access to `api.open-meteo.com`.
+* **Privacy-first:** Requires no geolocation permission, no account, and no API key — only host access to `api.open-meteo.com`.
 
 ---
 
 ## Installation
+
+**As a Chrome extension (new tab override):**
 
 1. Clone this repository or click **Code → Download ZIP** and extract it to a permanent folder.
 2. Open `chrome://extensions/` in Google Chrome (or Edge / Brave).
 3. Enable **Developer mode** in the top-right corner.
 4. Click **Load unpacked** and select the extracted folder.
 5. Open a new tab.
+
+**As a web page (no installation):**
+
+Open [https://ismimberkay.github.io/cleartab/](https://ismimberkay.github.io/cleartab/) in any modern browser.
 
 ---
 
@@ -76,7 +84,7 @@ Queries the Open-Meteo `current` endpoint (`temperature_2m`, `weather_code`, `is
 | Cache Age | Behavior |
 | :--- | :--- |
 | **Under 15 minutes** | Treated as fresh (no new network request) |
-| **15 minutes – 24 hours** | Shown with an offline indicator if fetch fails |
+| **15 minutes - 24 hours** | Shown with an offline indicator if fetch fails |
 | **Over 24 hours** | Discarded automatically |
 
 ---
@@ -89,12 +97,12 @@ Queries the Open-Meteo `current` endpoint (`temperature_2m`, `weather_code`, `is
 | Temperature | Accent Color |
 | :--- | :--- |
 | `38°C` and above | Dark red |
-| `32–37°C` | Red |
-| `28–31°C` | Orange |
-| `22–27°C` | Yellow |
-| `15–21°C` | Green |
-| `10–14°C` | Light blue |
-| `0–9°C` | Blue |
+| `32-37°C` | Red |
+| `28-31°C` | Orange |
+| `22-27°C` | Yellow |
+| `15-21°C` | Green |
+| `10-14°C` | Light blue |
+| `0-9°C` | Blue |
 | Below `0°C` | Dark blue |
 
 </details>
@@ -122,10 +130,11 @@ Only requests host access to Open-Meteo:
 * **Tech Stack:** HTML5, CSS3, Vanilla JavaScript, Chrome Extensions Manifest V3, Open-Meteo API, `localStorage`
 
 ```text
-New-Tab-Extension/
-├── index.html        # New Tab markup & styles
+cleartab/
+├── index.html        # New Tab markup & styles (served as the web preview)
 ├── script.js         # Clock, Open-Meteo fetch, caching, and city config
 ├── manifest.json     # Manifest V3 definition
+├── .github/workflows/deploy.yml  # GitHub Pages deployment
 ├── .gitattributes
 ├── LICENSE
 └── README.md
@@ -140,6 +149,15 @@ New-Tab-Extension/
 ---
 
 ## Changelog
+
+<details>
+<summary><strong>v1.4.0</strong></summary>
+
+### 1.4.0
+* Renamed the project to **ClearTab** and added the GitHub Pages web preview
+* Fixed corrupted Turkish characters in `manifest.json`
+
+</details>
 
 <details>
 <summary><strong>v1.3.0 & v1.2.0</strong></summary>

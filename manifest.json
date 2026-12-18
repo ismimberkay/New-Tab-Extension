@@ -1,7 +1,8 @@
 {
     "manifest_version": 3,
-    "name": "Saat ve Hava Durumu",
-    "version": "1.3.0",
+    "name": "ClearTab",
+    "short_name": "ClearTab",
+    "version": "1.4.0",
     "description": "Yeni sekmede saat, tarih ve seçilen şehrin anlık hava durumunu gösterir.",
     "chrome_url_overrides": {
         "newtab": "index.html"
