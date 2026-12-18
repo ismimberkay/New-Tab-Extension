@@ -30,7 +30,7 @@ jobs:
       - name: Prepare static site
         run: |
           mkdir -p _site
-          cp index.html script.js _site/
+          cp index.html script.js favicon.svg _site/
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

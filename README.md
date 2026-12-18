@@ -133,6 +133,7 @@ Only requests host access to Open-Meteo:
 cleartab/
 ├── index.html        # New Tab markup & styles (served as the web preview)
 ├── script.js         # Clock, Open-Meteo fetch, caching, and city config
+├── favicon.svg       # Tab icon
 ├── manifest.json     # Manifest V3 definition
 ├── .github/workflows/deploy.yml  # GitHub Pages deployment
 ├── .gitattributes
