@@ -2,7 +2,7 @@
 
 [![Manifest V3](https://img.shields.io/badge/Chrome-Manifest%20V3-4285F4)](#installation)
 [![Version](https://img.shields.io/badge/Version-v1.4.0-2ea44f)](#changelog)
-[![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero%20(Vanilla%20JS)-informational)](#tech-stack)
+[![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero%20(Vanilla%20JS)-informational)](#tech-stack--project-structure)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 **A minimalist Chrome New Tab extension (Manifest V3) displaying a live clock, localized date, and current weather — built with zero external libraries.**
@@ -11,7 +11,7 @@
 
 Skip bloated dashboard extensions. **ClearTab** opens instantaneously with responsive `clamp()` typography, day/night animated SVG weather icons, temperature-based accent colors, and resilient offline caching powered by **Open-Meteo**.
 
-> **Quick Install:** Clone or [download the repository ZIP](https://github.com/ismimberkay/cleartab/archive/refs/heads/main.zip), extract it, and load it via `chrome://extensions` → **Developer mode** → **Load unpacked**.
+> **Quick Install:** Download [`cleartab-v1.4.0.zip`](https://github.com/ismimberkay/cleartab/releases/latest) from Releases (or [download the repository ZIP](https://github.com/ismimberkay/cleartab/archive/refs/heads/main.zip)), extract it, and load it via `chrome://extensions` → **Developer mode** → **Load unpacked**.
 
 ---
 
@@ -19,14 +19,14 @@ Skip bloated dashboard extensions. **ClearTab** opens instantaneously with respo
 
 **For Users:** [Installation](#installation) · [Features](#features) · [City Configuration](#city-configuration) · [Permissions & Privacy](#permissions--privacy)
 
-**For Developers:** [Weather Data & Caching](#weather-data--caching) · [Temperature Color Scale](#temperature-color-scale) · [Project Structure](#project-structure) · [Changelog](#changelog) · [License](#license)
+**For Developers:** [Weather Data & Caching](#weather-data--caching) · [Temperature Color Scale](#temperature-color-scale) · [Project Structure](#tech-stack--project-structure) · [Changelog](#changelog) · [License](#license)
 
 ---
 
 ## Why ClearTab?
 
 * **Instant & distraction-free:** Vanilla HTML, CSS, and JavaScript with zero frameworks, zero trackers, and `prefers-reduced-motion` support.
-* **Smart offline resilience:** Caches Open-Meteo responses in `localStorage` for 15 minutes, falls back gracefully with an offline indicator up to 24 hours, and auto-expires stale entries.
+* **Smart offline resilience:** Renders cached `localStorage` weather immediately on new-tab open while refreshing from Open-Meteo in the background (and every 15 minutes while open), falling back gracefully with an offline indicator up to 12 hours and auto-expiring older entries.
 * **Privacy-first:** Requires no geolocation permission, no account, and no API key — only host access to `api.open-meteo.com`.
 
 ---
@@ -54,7 +54,7 @@ Open [https://ismimberkay.github.io/cleartab/](https://ismimberkay.github.io/cle
 | **Live Clock & Date** | Real-time clock with localized day-of-week and date display. |
 | **Current Weather** | Temperature readout, weather condition label, day/night detection (moon icon at night), and animated SVG icons. |
 | **Dynamic Accents** | Temperature-based accent colors ranging from dark blue (`< 0°C`) to dark red (`≥ 38°C`). |
-| **Offline Caching** | 15-minute fresh cache, offline indicator fallback up to 24 hours, and automatic stale cache cleanup. |
+| **Offline Caching** | Instant `localStorage` render on tab open, 15-minute live refresh interval, offline indicator fallback up to 12 hours, and automatic stale cache cleanup. |
 | **Responsive & Accessible** | Fluid `clamp()` typography, `prefers-reduced-motion` support, and Manifest V3 compliance. |
 
 ---
@@ -68,24 +68,23 @@ const TARGET_CITY = "Adana";
 
 const CITY_COORDS = {
     "Adana": { lat: 37.0000, lon: 35.3213 },
-    "Tokat": { lat: 40.3167, lon: 36.5500 },
-    "Ankara": { lat: 39.9334, lon: 32.8597 }
+    "Tokat": { lat: 40.3167, lon: 36.5500 }
 };
 ```
 
-After editing `script.js`, click the **Reload** icon on `chrome://extensions/` and open a new tab.
+You can add any additional city coordinates to `CITY_COORDS` and set `TARGET_CITY` to its key. After editing `script.js`, click the **Reload** icon on `chrome://extensions/` and open a new tab.
 
 ---
 
 ## Weather Data & Caching
 
-Queries the Open-Meteo `current` endpoint (`temperature_2m`, `weather_code`, `is_day`) every 15 minutes and stores the latest result under `weatherCache` in `localStorage`:
+Renders any valid cached entry immediately on tab open, queries the Open-Meteo `current` endpoint (`temperature_2m`, `weather_code`, `is_day`) on startup and every 15 minutes while the tab remains open, and stores the latest result under `weatherCache` in `localStorage`:
 
-| Cache Age | Behavior |
+| Cache Age / Event | Behavior |
 | :--- | :--- |
-| **Under 15 minutes** | Treated as fresh (no new network request) |
-| **15 minutes - 24 hours** | Shown with an offline indicator if fetch fails |
-| **Over 24 hours** | Discarded automatically |
+| **Tab open (`0 - 12 hours`)** | Displayed immediately from `localStorage` while a live refresh runs in the background |
+| **Network error (`0 - 12 hours`)** | Kept on screen with an offline indicator (`Çevrimdışı veri · HH:MM`) |
+| **Over 12 hours** | Discarded automatically (`STALE_MAX_AGE_MS = 12h`) |
 
 ---
 
