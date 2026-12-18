@@ -1,51 +1,63 @@
 # New Tab Extension (Clock & Weather)
 
-A minimalist Manifest V3 Chrome New Tab extension displaying a live clock, date, and current weather for your chosen city.
+[![Manifest V3](https://img.shields.io/badge/Chrome-Manifest%20V3-4285F4)](#installation)
+[![Version](https://img.shields.io/badge/Version-v1.3.0-2ea44f)](#changelog)
+[![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero%20(Vanilla%20JS)-informational)](#tech-stack)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-Weather data is fetched from Open-Meteo and refreshed every 15 minutes. Default city is Adana, Turkey, and can be changed or extended in `script.js`.
+**A minimalist Chrome New Tab extension (Manifest V3) displaying a live clock, localized date, and current weather—built with zero external libraries.**
 
-## Features
+Skip bloated dashboard extensions. **New Tab Extension** opens instantaneously with responsive `clamp()` typography, day/night animated SVG weather icons, temperature-based accent colors, and resilient offline caching powered by **Open-Meteo**.
 
-- Live clock display
-- Localized day and date display
-- Current temperature readout
-- Day/night detection with moon icon at night
-- Weather condition label and animated SVG icon
-- Temperature-based accent colors
-- Last updated timestamp and offline cache indicator
-- Falls back to cached weather data when offline
-- Automatic cleanup of cached data older than 24 hours
-- Responsive typography with `clamp()`
-- `prefers-reduced-motion` support
-- Zero external libraries (vanilla HTML, CSS, and JavaScript)
-- Chrome Extensions Manifest V3
+> **Quick Install:** Clone or [download the repository ZIP](https://github.com/ismimberkay/New-Tab-Extension/archive/refs/heads/main.zip), extract it, and load it via `chrome://extensions` → **Developer mode** → **Load unpacked**.
 
-## Tech Stack
+---
 
-- HTML5, CSS3, Vanilla JavaScript
-- Chrome Extensions Manifest V3
-- Open-Meteo API
-- `localStorage`
+## Quick Navigation
+
+**For Users:** [Installation](#installation) · [Features](#features) · [City Configuration](#city-configuration) · [Permissions & Privacy](#permissions--privacy)
+
+**For Developers:** [Weather Data & Caching](#weather-data--caching) · [Temperature Color Scale](#temperature-color-scale) · [Project Structure](#project-structure) · [Changelog](#changelog) · [License](#license)
+
+---
+
+## Why This Extension?
+
+* **Instant & distraction-free:** Vanilla HTML, CSS, and JavaScript with zero frameworks, zero trackers, and `prefers-reduced-motion` support.
+* **Smart offline resilience:** Caches Open-Meteo responses in `localStorage` for 15 minutes, falls back gracefully with an offline indicator up to 24 hours, and auto-expires stale entries.
+* **Privacy-first:** Requires no geolocation permission, no account, and no API key—only host access to `api.open-meteo.com`.
+
+---
 
 ## Installation
 
-1. Clone or download this repository.
-2. Open Google Chrome and navigate to `chrome://extensions/`.
+1. Clone this repository or click **Code → Download ZIP** and extract it to a permanent folder.
+2. Open `chrome://extensions/` in Google Chrome (or Edge / Brave).
 3. Enable **Developer mode** in the top-right corner.
-4. Click **Load unpacked** and select the project folder.
+4. Click **Load unpacked** and select the extracted folder.
 5. Open a new tab.
+
+---
+
+## Features
+
+| Area | Capability |
+| :--- | :--- |
+| **Live Clock & Date** | Real-time clock with localized day-of-week and date display. |
+| **Current Weather** | Temperature readout, weather condition label, day/night detection (moon icon at night), and animated SVG icons. |
+| **Dynamic Accents** | Temperature-based accent colors ranging from dark blue (`< 0°C`) to dark red (`≥ 38°C`). |
+| **Offline Caching** | 15-minute fresh cache, offline indicator fallback up to 24 hours, and automatic stale cache cleanup. |
+| **Responsive & Accessible** | Fluid `clamp()` typography, `prefers-reduced-motion` support, and Manifest V3 compliance. |
+
+---
 
 ## City Configuration
 
-Set the active city via `TARGET_CITY` in `script.js`:
+Default city is **Adana, Turkey**. Edit `TARGET_CITY` and `CITY_COORDS` in `script.js`:
 
 ```javascript
 const TARGET_CITY = "Adana";
-```
 
-Coordinates are defined in `CITY_COORDS`:
-
-```javascript
 const CITY_COORDS = {
     "Adana": { lat: 37.0000, lon: 35.3213 },
     "Tokat": { lat: 40.3167, lon: 36.5500 },
@@ -53,46 +65,45 @@ const CITY_COORDS = {
 };
 ```
 
-After editing `script.js`, click the reload icon on `chrome://extensions/` and open a new tab.
+After editing `script.js`, click the **Reload** icon on `chrome://extensions/` and open a new tab.
+
+---
 
 ## Weather Data & Caching
 
-The extension queries the Open-Meteo `current` endpoint for `temperature_2m`, `weather_code`, and `is_day` every 15 minutes and stores the latest result under `weatherCache` in `localStorage`.
+Queries the Open-Meteo `current` endpoint (`temperature_2m`, `weather_code`, `is_day`) every 15 minutes and stores the latest result under `weatherCache` in `localStorage`:
 
 | Cache Age | Behavior |
-| --- | --- |
-| Under 15 minutes | Treated as fresh |
-| 15 minutes – 24 hours | Shown with an offline indicator if fetch fails |
-| Over 24 hours | Discarded automatically |
+| :--- | :--- |
+| **Under 15 minutes** | Treated as fresh (no new network request) |
+| **15 minutes – 24 hours** | Shown with an offline indicator if fetch fails |
+| **Over 24 hours** | Discarded automatically |
+
+---
 
 ## Temperature Color Scale
 
-| Temperature | Color |
-| --- | --- |
-| 38°C and above | Dark red |
-| 32–37°C | Red |
-| 28–31°C | Orange |
-| 22–27°C | Yellow |
-| 15–21°C | Green |
-| 10–14°C | Light blue |
-| 0–9°C | Blue |
-| Below 0°C | Dark blue |
+<details>
+<summary><strong>View Temperature Accent Mapping</strong></summary>
 
-## Project Structure
+| Temperature | Accent Color |
+| :--- | :--- |
+| `38°C` and above | Dark red |
+| `32–37°C` | Red |
+| `28–31°C` | Orange |
+| `22–27°C` | Yellow |
+| `15–21°C` | Green |
+| `10–14°C` | Light blue |
+| `0–9°C` | Blue |
+| Below `0°C` | Dark blue |
 
-```text
-.
-├── index.html
-├── script.js
-├── manifest.json
-├── .gitattributes
-├── LICENSE
-└── README.md
-```
+</details>
+
+---
 
 ## Permissions & Privacy
 
-The extension only requests host access to Open-Meteo:
+Only requests host access to Open-Meteo:
 
 ```json
 "host_permissions": [
@@ -100,27 +111,50 @@ The extension only requests host access to Open-Meteo:
 ]
 ```
 
-- Collects no personal data and reads no browsing history.
-- Requires no geolocation permission or user account.
-- Stores cached weather data locally in the browser.
+* Collects no personal data and reads no browsing history.
+* Requires no geolocation permission, account, or API key.
+* Stores cached weather data locally in the browser only.
 
-## Known Limitations
+---
 
-- City selection is configured in `script.js` rather than in the UI.
-- Live weather updates require an internet connection.
-- Designed for desktop New Tab viewports.
+## Tech Stack & Project Structure
+
+* **Tech Stack:** HTML5, CSS3, Vanilla JavaScript, Chrome Extensions Manifest V3, Open-Meteo API, `localStorage`
+
+```text
+New-Tab-Extension/
+├── index.html        # New Tab markup & styles
+├── script.js         # Clock, Open-Meteo fetch, caching, and city config
+├── manifest.json     # Manifest V3 definition
+├── .gitattributes
+├── LICENSE
+└── README.md
+```
+
+### Known Limitations
+
+* City selection is configured in `script.js` rather than in a settings UI.
+* Live weather updates require an internet connection.
+* Designed for desktop New Tab viewports.
+
+---
 
 ## Changelog
 
+<details>
+<summary><strong>v1.3.0 & v1.2.0</strong></summary>
+
 ### 1.3.0
-- Migrated Open-Meteo query to current API fields
-- Added day/night detection and night moon icon
-- Added freezing drizzle and freezing rain WMO codes
-- Added cache versioning, expiration rules, and offline indicator
-- Added API response validation, request timeout, responsive sizing, and reduced-motion support
+* Migrated Open-Meteo query to current API fields (`temperature_2m`, `weather_code`, `is_day`)
+* Added day/night detection and night moon icon
+* Added freezing drizzle and freezing rain WMO codes
+* Added cache versioning, expiration rules, and offline indicator
+* Added API response validation, request timeout, responsive sizing, and reduced-motion support
 
 ### 1.2.0
-- Added date and day-of-week display
+* Added date and day-of-week display
+
+</details>
 
 ## License
 
